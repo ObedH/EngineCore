@@ -18,9 +18,17 @@ void UpdateDrawFrame(void) {
     game_update(&game, dt);
 
     // ----- Draw -----
+    Camera2D camera = {0};
+    camera.target = (Vector2){game.player.entity.transform.x, game.player.entity.transform.y};
+    camera.offset = (Vector2){400, 300}; // center of screen
+    camera.zoom = 1.0f;
     BeginDrawing();
     ClearBackground(RAYWHITE);
-    game_render(&game);
+    BeginMode2D(camera);
+
+    player_draw(&game.player);
+
+    EndMode2D();
     EndDrawing();
 }
 
