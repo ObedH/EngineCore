@@ -2,6 +2,7 @@
 #define GFX_H
 
 #include "assets.h"
+#include "transform.h"
 
 typedef struct {
     TextureID id;
@@ -17,6 +18,6 @@ typedef struct {
 } Sprite;
 
 Sprite sprite_create(SpriteID id);
-void gfx_draw_sprite(Sprite sprite);
+void gfx_draw_sprite(Sprite sprite, PTransform transform);
 
 #endif

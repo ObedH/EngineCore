@@ -1,7 +1,9 @@
 #include "gfx.h"
 #include "main.h"
+#include "transform.h"
 
 #include <raylib.h>
+#include <stdio.h>
 
 Sprite sprite_create(SpriteID id) {
     SpriteAsset sprite_a = assets_get_sprite(&assets, id);
@@ -15,10 +17,32 @@ Sprite sprite_create(SpriteID id) {
     };
 }
 
-void gfx_draw_sprite(Sprite sprite) {
-    Texture2D tex = assets_get_texture(&assets, sprite.id);
-    Rectangle src = {.x = sprite.frame_width * sprite.frame_count, .y = 0, .width = sprite.frame_width, .height = sprite.frame_height};
-    Rectangle dst = {.x = 0, .y = 0, .width = 64, .height = 64};
-    Vector2 origin = {.x = 0, .y = 0};
-    DrawTexturePro(tex, src, dst, origin, 0, WHITE);
+void gfx_draw_sprite(Sprite sprite, PTransform PTransform) {
+    // 1. Get texture from assets
+    Texture2D tex = assets_get_texture(&assets, sprite.id); 
+
+    // 2. Define source rectangle (frame from sprite sheet)
+    Rectangle source = {
+        .x = sprite.frame * sprite.frame_width,
+        .y = 0,
+        .width = sprite.frame_width,
+        .height = sprite.frame_height
+    };
+
+    // 3. Define destination rectangle (position & size on screen)
+    Rectangle dest = {
+        .x = PTransform.x,
+        .y = PTransform.y,
+        .width = sprite.frame_width * PTransform.scale_x,
+        .height = sprite.frame_height * PTransform.scale_y
+    };
+
+    // 4. Pivot/origin for rotation (center of the sprite)
+    Vector2 origin = {
+        .x = sprite.frame_width / 2.0f,
+        .y = sprite.frame_height / 2.0f
+    };
+
+    // 5. Draw using DrawTexturePro
+    DrawTexturePro(tex, source, dest, origin, PTransform.rotation, WHITE);
 }

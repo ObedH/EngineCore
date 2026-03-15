@@ -1,11 +1,14 @@
 #include "game.h"
 #include "main.h"
 #include "gfx.h"
+#include "transform.h"
 
-void game_render(void) {
-    gfx_draw_sprite(sprite_create(0));
+void game_init(Game* game) {
+    player_init(&game->player);
 }
-
-void game_update(void) {
-    
+void game_render(Game* game) {
+    player_draw(&game->player);
+}
+void game_update(Game* game, float dt) {
+    player_update(&game->player, dt);
 }
