@@ -1,0 +1,17 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Native",
+            "type": "shell",
+            "command": "mingw32-make native",
+            "group": "build"
+        },
+        {
+            "label": "Build Web",
+            "type": "shell",
+            "command": "mingw32-make wasm",
+            "group": "build"
+        }
+    ]
+}
