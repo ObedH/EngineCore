@@ -18,8 +18,8 @@ typedef struct {
     bool loop;
     bool active;
 } PTransformAnimation;
-void animation_update(PTransformAnimation* anim, float dt);
-PTransform animation_get_transform(PTransformAnimation* anim);
+void transform_animation_update(PTransformAnimation* anim, float dt);
+PTransform transform_animation_get_transform(PTransformAnimation* anim);
 
 
 

@@ -24,11 +24,11 @@ void UpdateDrawFrame(void) {
     camera.zoom = 1.0f;
     BeginDrawing();
     ClearBackground(RAYWHITE);
-    BeginMode2D(camera);
+    //BeginMode2D(camera);
 
     player_draw(&game.player);
 
-    EndMode2D();
+    //EndMode2D();
     EndDrawing();
 }
 

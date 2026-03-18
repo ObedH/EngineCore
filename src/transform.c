@@ -1,6 +1,6 @@
 #include "transform.h"
 
-void animation_update(PTransformAnimation* anim, float dt) {
+void transform_animation_update(PTransformAnimation* anim, float dt) {
     if (!anim) return;
 
     anim->elapsed += dt;
@@ -14,7 +14,7 @@ void animation_update(PTransformAnimation* anim, float dt) {
     }
 }
 
-PTransform animation_get_transform(PTransformAnimation* anim) {
+PTransform transform_animation_get_transform(PTransformAnimation* anim) {
     float t = anim->duration > 0 ? anim->elapsed / anim->duration : 1.0f;
 
     // Linear interpolation

@@ -16,7 +16,6 @@ typedef struct {
     TextureID id;
 
     int frame_count;
-    float frame_time;
 
     int frame_width;
     int frame_height;
@@ -43,14 +42,14 @@ typedef struct {
     int sound_count;
     int font_count;
 
-    TextureID test_image;
-    SpriteID test_sprite;
+    TextureID perchrit_tex;
+    SpriteID perchrit_spr;
 } Assets;
 
 void assets_load(Assets* assets);
 TextureID assets_load_texture(Assets* assets, const char* path);
 Texture2D assets_get_texture(Assets* assets, TextureID id);
-SpriteID assets_load_sprite(Assets* assets, TextureID id, int frame_width, int frame_height, int frame_count, float frame_time);
+SpriteID assets_load_sprite(Assets* assets, TextureID id, int frame_width, int frame_height, int frame_count);
 SpriteAsset assets_get_sprite(Assets* assets, SpriteID id);
 void assets_unload(Assets* assets);
 

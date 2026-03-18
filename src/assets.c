@@ -7,8 +7,8 @@ void assets_load(Assets* assets) {
         fprintf(stderr, "Assets is null!\n");
         return;
     }
-    assets->test_image = assets_load_texture(assets, "spritesheet.png");
-    assets->test_sprite = assets_load_sprite(assets, assets->test_image, 8, 8, 16, 0.5f);
+    assets->perchrit_tex = assets_load_texture(assets, "assets/sprites/perchrit.png");
+    assets->perchrit_spr = assets_load_sprite(assets, assets->perchrit_tex, 8, 8, 9);
 }
 
 TextureID assets_load_texture(Assets* assets, const char* path) {
@@ -52,7 +52,7 @@ Texture2D assets_get_texture(Assets* assets, TextureID id) {
     return assets->textures[id].texture;
 }
 
-SpriteID assets_load_sprite(Assets* assets, TextureID id, int frame_width, int frame_height, int frame_count, float frame_time) {
+SpriteID assets_load_sprite(Assets* assets, TextureID id, int frame_width, int frame_height, int frame_count) {
     if(!assets) {
         fprintf(stderr, "Assets is null!\n");
         return -1;
@@ -73,15 +73,10 @@ SpriteID assets_load_sprite(Assets* assets, TextureID id, int frame_width, int f
         fprintf(stderr, "Invalid frame count! %d\n", frame_count);
         return -1;
     }
-    if(frame_time <= 0) {
-        fprintf(stderr, "Invalid frame time! %f\n", frame_time);
-        return -1;
-    }
 
     SpriteAsset sprite = {
         .id = id,
         .frame_count = frame_count,
-        .frame_time = frame_time,
         .frame_width = frame_width,
         .frame_height = frame_height
     };
